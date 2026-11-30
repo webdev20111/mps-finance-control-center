@@ -1,16 +1,16 @@
 
 
 <?php
-// InfinityFree Database Configuration
-
-$host = 'sql210.infinityfree.com';
-$db   = 'if0_42337878_fincontrol_enterprise';
-$user = 'if0_42337878';
-$pass = '9pmDnxnQdm9rb';
+// Database Configuration (Supports environment variables for Render / Cloud hosting)
+$host = getenv('DB_HOST') ?: 'sql210.infinityfree.com';
+$db   = getenv('DB_NAME') ?: 'if0_42337878_fincontrol_enterprise';
+$user = getenv('DB_USER') ?: 'if0_42337878';
+$pass = getenv('DB_PASS') ?: '9pmDnxnQdm9rb';
+$port = getenv('DB_PORT') ?: '3306';
 
 try {
     $pdo = new PDO(
-        "mysql:host=$host;dbname=$db;charset=utf8mb4",
+        "mysql:host=$host;port=$port;dbname=$db;charset=utf8mb4",
         $user,
         $pass,
         [
