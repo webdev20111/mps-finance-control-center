@@ -1,4 +1,3 @@
-
 <?php
 // MPS Finance Control Center
 // TiDB Cloud - Render Configuration
