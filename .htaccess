@@ -1,0 +1,39 @@
+Options -Indexes
+RewriteEngine On
+
+# --------------------------------------------------
+# Redirect index.php to root URL
+# --------------------------------------------------
+RewriteCond %{THE_REQUEST} \s/+index\.php(?:[\s?]) [NC]
+RewriteRule ^index\.php$ / [R=301,L]
+
+# --------------------------------------------------
+# Redirect any .php URL to clean URL
+# login.php -> login
+# modules.php -> modules
+# --------------------------------------------------
+RewriteCond %{THE_REQUEST} \s/+(.+)\.php(?:[\s?]) [NC]
+RewriteRule ^(.+)\.php$ /$1 [R=301,L,NE]
+
+# --------------------------------------------------
+# Root URL should load index.php internally
+# --------------------------------------------------
+DirectoryIndex index.php
+
+# --------------------------------------------------
+# Clean URL routing
+# /login -> login.php
+# /modules -> modules.php
+# /expenses -> expenses.php
+# --------------------------------------------------
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [END]
+
+# --------------------------------------------------
+# Block private files
+# --------------------------------------------------
+<FilesMatch "^(config\.php|config\.example\.php|.*\.sql|.*\.log)$">
+    Require all denied
+</FilesMatch>
