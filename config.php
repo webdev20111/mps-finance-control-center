@@ -12,6 +12,14 @@ $pass = getenv('DB_PASS') ?: 'v2zw94OLMhRrsAFn';
 $port = getenv('DB_PORT') ?: '4000';
 
 $ca = getenv('DB_SSL_CA') ?: '/etc/secrets/isrgrootx1.pem';
+error_log('DB_SSL_CA value: ' . ($ca ?: 'EMPTY'));
+error_log('CA file exists: ' . (file_exists($ca) ? 'YES' : 'NO'));
+error_log('CA file readable: ' . (is_readable($ca) ? 'YES' : 'NO'));
+error_log('Secret directory exists: ' . (is_dir('/etc/secrets') ? 'YES' : 'NO'));
+
+if (is_dir('/etc/secrets')) {
+    error_log('Secret directory files: ' . implode(', ', scandir('/etc/secrets')));
+}
 
 try {
 
