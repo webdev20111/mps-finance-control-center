@@ -1,0 +1,4 @@
+Customer Name;Customer Code;Business / Customer Details;Credit Limit;Opening Balance;Created Date;Credit Review Date;Customer Type;GSTIN;PAN;Address;Payment Terms;Contact Person;Phone;Email;Status
+Sri Traders;CUST-S01;Wholesale FMCG Distributor;2 lakh;0;08/12/2026;31/03/2027;Distributor;33ABCDE1234F1Z5;ABCDE1234F;Madurai, Tamil Nadu;30 days;Ravi Kumar;9876543210;ravi@sritraders.example;Active
+Kaveri Textiles;CUST-S02;Cotton Yarn Supplier;1.5 crore;50,000;25/01/2026;30/06/2026;Manufacturer;INVALIDGST123;PQRSX5678K;Coimbatore, Tamil Nadu;45 days;Meena S;9840011223;meena@kaveritex.example;Active
+Deccan Packaging;CUST-S03;Corrugated Box Vendor;10k;2,500;15/08/2026;15/11/2026;SME;29AABCU9603R1ZM;AABCU9603R;Bengaluru, Karnataka;15 days;Arjun Rao;9900112233;arjun@deccanpack.example;On Hold

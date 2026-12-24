@@ -94,3 +94,20 @@ For a new database, import `database/FinControl_Enterprise_Fresh_Install.sql` (a
 - `modules_catalog.php`: module definitions/field labels/status choices
 
 Demo data and tax values are illustrative. The new module workbench is an operational workflow scaffold; journal posting, detailed reconciliation matching, file attachment processing, statutory calculations and role permissions still need dedicated implementation and validation before production.
+
+## AI Configuration (Ask FinCon & AI Assistant)
+`ai_service.php` reads provider settings exclusively from environment variables (see `.env.example` for placeholders; never commit real keys).
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `AI_PROVIDER` | `ollama` | AI backend to use: `ollama`, `gemini`, or `openai`. |
+| `OLLAMA_URL` | `http://localhost:11434` | Ollama base URL when `AI_PROVIDER=ollama`. |
+| `OLLAMA_MODEL` | `llama3.2` | Ollama model name (tool calling is supported for `ollama`). |
+| `GEMINI_API_KEY` | _(unset)_ | Gemini API key when `AI_PROVIDER=gemini` (sent via `x-goog-api-key` header). |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model for `generateContent`. |
+| `AI_BASE_URL` | `https://api.openai.com/v1` | Base URL for any OpenAI-compatible `/v1/chat/completions` endpoint when `AI_PROVIDER=openai`. |
+| `AI_API_KEY` | _(unset)_ | Bearer API key when `AI_PROVIDER=openai`. |
+| `AI_MODEL` | `gpt-4o-mini` | Model name sent to the OpenAI-compatible endpoint. |
+
+Note: Tool calling in the AI Assistant (`ai_chat()` with tools) is implemented for `ollama`. Selecting `gemini` or `openai` enables Ask FinCon text extraction (`ai_json()`), while tool-calling chat cleanly reports that the AI assistant is not available right now.
+

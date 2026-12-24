@@ -1,0 +1,23 @@
+# Local configuration and secrets — never commit these
+config.php
+.env
+.env.*
+!.env.example
+ai_keys.local.php
+*.local.php
+
+# Logs and runtime files
+*.log
+logs/
+cache/
+uploads/
+tmp/
+
+# Local archives / duplicate downloads
+*.zip
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

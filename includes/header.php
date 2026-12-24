@@ -1,4 +1,3 @@
-
 <?php require_once __DIR__.'/../config.php'; require_login(); $pageTitle=$pageTitle??'FinControl Enterprise'; $appBase=rtrim(dirname($_SERVER['SCRIPT_NAME']),'/'); if(basename($appBase)==='phase2') $appBase=rtrim(dirname($appBase),'/'); if($appBase==='/'||$appBase==='.')$appBase=''; $assetRoot=$appBase.'/assets'; $root=$appBase; ?>
 <!doctype html>
 <html lang="en">
@@ -7,6 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?=h($pageTitle)?> | FinControl</title>
 <link rel="stylesheet" href="<?=h($assetRoot)?>/style.css">
+<link rel="stylesheet" href="<?=h($assetRoot)?>/ai-sample-data.css">
+<style>
+/* Highlight of the current page in the sidebar (added by the sidebar script below) */
+.sidebar nav a.active { background: rgba(255,255,255,.10); color: #fff; box-shadow: inset 3px 0 0 #6ea8ff; }
+</style>
     <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -21,9 +25,11 @@
 <nav>
 <a href="<?=h($root)?>/">▦ Dashboard</a>
 <a href="<?=h($root)?>/modules">▣ Enterprise Modules</a>
+<a href="<?=h($root)?>/assistant">✦ AI Assistant</a>
 
 <div class="navlabel">SALES &amp; INCOME</div>
 <a href="<?=h($root)?>/workbench?module=customers">Customers</a>
+<a href="<?=h($root)?>/workbench?module=customer_duplicate">Customer Duplicate</a>
 <a href="<?=h($root)?>/workbench?module=quotations">Quotations</a>
 <a href="<?=h($root)?>/workbench?module=sales_orders">Sales Orders</a>
 <a href="<?=h($root)?>/workbench?module=sales_invoices">Sales Invoices</a>
@@ -103,12 +109,72 @@ Logged in: <?=h($_SESSION['name']??'User')?>
 </div>
 </aside>
 
+<script>
+/* Sidebar: highlight the current page and keep the scroll position between pages. */
+(function () {
+  var side = document.querySelector('aside.sidebar');
+  if (!side) return;
+  var nav = side.querySelector('nav');
+  var links = side.querySelectorAll('nav a');
+
+  function clean(p) { return p.replace(/\/+$/, ''); }
+
+  // 1. Find the link that matches the current page (exact match first, then path only)
+  var here = clean(location.pathname) + location.search;
+  var hereBase = clean(location.pathname).replace(/\.php$/, '');
+  var active = null, i, u;
+  for (i = 0; i < links.length && !active; i++) {
+    try { u = new URL(links[i].getAttribute('href'), location.href); } catch (e) { continue; }
+    if (clean(u.pathname) + u.search === here) active = links[i];
+  }
+  for (i = 0; i < links.length && !active; i++) {
+    try { u = new URL(links[i].getAttribute('href'), location.href); } catch (e) { continue; }
+    if (u.search === '' && clean(u.pathname) === hereBase) active = links[i];
+  }
+  if (active) active.classList.add('active');
+
+  // 2. Which element has the scrollbar: the nav or the whole sidebar?
+  function scroller() {
+    var c = [nav, side];
+    for (var k = 0; k < c.length; k++) {
+      if (!c[k]) continue;
+      var oy = getComputedStyle(c[k]).overflowY;
+      if (oy === 'auto' || oy === 'scroll') return c[k];
+    }
+    return side;
+  }
+  var sc = scroller();
+  var KEY = 'fc_sidebar_scroll';
+
+  // 3. Restore the saved position (set before the page paints, so there is no jump)
+  try {
+    var saved = sessionStorage.getItem(KEY);
+    if (saved !== null && !isNaN(saved)) sc.scrollTop = parseInt(saved, 10);
+  } catch (e) {}
+
+  // 4. If the current link is not visible, bring it to the middle
+  if (active) {
+    var r = active.getBoundingClientRect(), s = sc.getBoundingClientRect();
+    if (r.top < s.top || r.bottom > s.bottom) {
+      sc.scrollTop = Math.max(0, r.top - s.top + sc.scrollTop - sc.clientHeight / 2);
+    }
+  }
+
+  // 5. Save the position when leaving the page
+  function save() { try { sessionStorage.setItem(KEY, String(sc.scrollTop)); } catch (e) {} }
+  side.addEventListener('click', save);
+  window.addEventListener('pagehide', save);
+  window.addEventListener('beforeunload', save);
+})();
+</script>
+
 <main class="main">
 <header class="topbar">
 <div>
 <small>FINANCIAL CONTROL CENTER</small>
 <h1><?=h($pageTitle)?></h1>
 </div>
-<div class="top-right">FY 2026–27 <span class="avatar">FC</span></div>
+<div class="top-right"><button type="button" id="afc-open" class="afc-btn">✦ Ask FinCon</button> FY 2026–27 <span class="avatar">FC</span></div>
 </header>
+<?php require __DIR__ . '/../askfincon.php'; ?>
 <section class="content">
