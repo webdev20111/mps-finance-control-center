@@ -2,6 +2,31 @@
 // Module catalog used by the shared finance workbench.
 return [
  'customers'=>['Sales & Income','Customers',['party_name'=>'Customer Name','title'=>'Business / Customer Details','record_no'=>'Customer Code','amount'=>'Credit Limit','tax_amount'=>'Opening Balance','record_date'=>'Created Date','due_date'=>'Credit Review Date','payload'=>['Customer Type','GSTIN','PAN','Address','Payment Terms','Contact Person','Phone','Email']],['Active','Inactive','On Hold']],
+ 'customer_duplicate'=>[
+    'Sales & Income',
+    'Customer Duplicates',
+    [
+        'party_name'=>'Customer Name',
+        'title'=>'Business / Customer Details',
+        'record_no'=>'Customer Code',
+        'amount'=>'Credit Limit',
+        'tax_amount'=>'Opening Balance',
+        'record_date'=>'Created Date',
+        'due_date'=>'Credit Review Date',
+        'payload'=>[
+            'Customer Type',
+            'GSTIN',
+            'PAN',
+            'Address',
+            'Payment Terms',
+            'Contact Person',
+            'Phone',
+            'Email',
+            'Customer Website'
+        ]
+    ],
+    ['Active','Inactive','On Hold']
+],
  'quotations'=>['Sales & Income','Quotations',['party_name'=>'Customer','title'=>'Quotation Title','record_no'=>'Quotation No','record_date'=>'Quotation Date','due_date'=>'Valid Until','amount'=>'Net Value','tax_amount'=>'Tax Amount','payload'=>['Scope','Terms','Prepared By']],['Draft','Submitted','Approved','Rejected','Converted','Expired']],
  'sales_orders'=>['Sales & Income','Sales Orders',['party_name'=>'Customer','title'=>'Order Title','record_no'=>'Order No','record_date'=>'Order Date','due_date'=>'Delivery Date','amount'=>'Net Value','tax_amount'=>'Tax Amount','payload'=>['Quotation Ref','Delivery Status','Terms']],['Draft','Confirmed','In Progress','Completed','Cancelled']],
  'sales_invoices'=>['Sales & Income','Sales Invoices',['party_name'=>'Customer','title'=>'Invoice Description','record_no'=>'Invoice No','record_date'=>'Invoice Date','due_date'=>'Due Date','amount'=>'Taxable Amount','tax_amount'=>'GST Amount','payload'=>['Order Ref','GST Rate','Invoice Total','Payment Status','Place of Supply']],['Draft','Pending Approval','Approved','Posted','Partially Paid','Paid','Overdue','Cancelled']],
